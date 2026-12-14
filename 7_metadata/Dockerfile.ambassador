@@ -1,0 +1,8 @@
+FROM config-test:latest
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY kubectl /usr/local/bin/kubectl
+RUN chmod 755 /usr/local/bin/kubectl

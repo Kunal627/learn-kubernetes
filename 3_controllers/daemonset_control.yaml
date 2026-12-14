@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: flask-demo-ds
+  labels:
+    app: flask-demo
+spec:
+  selector:
+    matchLabels:
+      app: flask-demo
+  template:
+    metadata:
+      labels:
+        app: flask-demo
+    spec:
+      nodeSelector:
+        kubernetes.io/os: linux
+      containers:
+      - name: flask-demo
+        image: my-flask-app:1.0
+        ports:
+        - containerPort: 5000

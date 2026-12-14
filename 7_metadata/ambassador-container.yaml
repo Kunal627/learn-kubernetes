@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ambassador-container
+spec:
+  containers:
+  - name: ambassador
+    image: config-test:amb
+    imagePullPolicy: IfNotPresent
+    command: ["kubectl", "proxy", "--address=127.0.0.1", "--port=8001"]
+  - name: curl
+    image: config-test:amb
+    imagePullPolicy: IfNotPresent
+    command: ["sleep", "3600"]

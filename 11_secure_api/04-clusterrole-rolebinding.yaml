@@ -1,0 +1,14 @@
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: monitor-pod-reader
+  namespace: rbac-lab
+subjects:
+- kind: ServiceAccount
+  name: monitor-sa
+  namespace: rbac-lab
+roleRef:
+  kind: ClusterRole
+  name: reusable-pod-reader
+  apiGroup: rbac.authorization.k8s.io

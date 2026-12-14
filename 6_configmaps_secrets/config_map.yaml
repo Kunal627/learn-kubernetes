@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-config
+data:
+  NAME: "There from config map!"
+  ENVIRONMENT: "development"

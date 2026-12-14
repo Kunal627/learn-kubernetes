@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-flask
+
+spec:
+  serviceName: my-flask
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: my-flask
+
+  template:
+    metadata:
+      labels:
+        app: my-flask
+
+    spec:
+      containers:
+        - name: flask
+          image: my-flask:cluster
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: flask
+              containerPort: 5000
+              protocol: TCP
+
+          volumeMounts:
+            - name: flask-data
+              mountPath: /data
+
+  volumeClaimTemplates:
+    - metadata:
+        name: flask-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+
+        storageClassName: standard
+
+        resources:
+          requests:
+            storage: 10Mi

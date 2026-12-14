@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: flask-demo-rs
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: test-rc-label
+  template:
+    metadata:
+      labels:
+        app: test-rc-label
+    spec:
+      containers:
+      - name: flask-demo
+        image: my-flask-app:1.0
+        ports:
+        - containerPort: 5000

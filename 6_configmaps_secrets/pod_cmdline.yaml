@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cmdline-pod
+spec:
+  containers:
+  - name: cmdline-container
+    image: config-test:latest
+    imagePullPolicy: IfNotPresent
+    command: ["/app/app_envvar.sh"]
+#    args: ["There 111111", "development"]
+    env:
+    - name: NAME
+      value: "There sssssss"
+    - name: ENVIRONMENT
+      value: "development"
