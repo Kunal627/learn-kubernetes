@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flask-demo-non-root
+  labels:
+    app: flask-demo-non-root
+spec:
+  containers:
+    - name: flask
+      image: flask-demo:v4
+      ports:
+        - containerPort: 5000
+      securityContext:
+        runAsNonRoot: true

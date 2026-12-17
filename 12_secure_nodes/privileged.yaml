@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flask-demo-privileged
+  labels:
+    app: flask-demo-privileged
+spec:
+  containers:
+    - name: flask
+      image: flask-demo:v4
+      ports:
+        - containerPort: 5000
+      securityContext:
+        privileged: true

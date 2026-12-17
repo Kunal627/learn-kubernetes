@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flask-demo-change-time
+  labels:
+    app: flask-demo-change-time
+spec:
+  containers:
+    - name: flask
+      image: my-flask-app:1.0
+      ports:
+        - containerPort: 5000
+      securityContext:
+        capabilities:
+          add:
+            - SYS_TIME
